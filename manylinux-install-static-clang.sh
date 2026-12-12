@@ -21,19 +21,19 @@ case "${STATIC_CLANG_ARCH}" in
 	s390x) GO_ARCH=s390x;;
 	*) echo "No static-clang toolchain for ${CLANG_ARCH}">2; exit 1;;
 esac
-STATIC_CLANG_VERSION=23.1.4.0
+STATIC_CLANG_VERSION=23.1.5.0
 STATIC_CLANG_FILENAME="static-clang-linux-${GO_ARCH}.tar.xz"
 STATIC_CLANG_URL="https://github.com/mayeut/static-clang-images/releases/download/v${STATIC_CLANG_VERSION}/${STATIC_CLANG_FILENAME}"
 pushd /tmp
 cat<<'EOF' | grep "${STATIC_CLANG_FILENAME}" > "${STATIC_CLANG_FILENAME}.sha256"
-4070a2a3342eb93fcc686b974dcd663490bbe8da01c082924cce6e07675bcc85  static-clang-linux-386.tar.xz
-6580146eab36228d9e10dbf280a67adb11ce5d4b0275ac14302fcbf4f722e2a3  static-clang-linux-amd64.tar.xz
-41ecc4bda79a3db83fe6f1b719f368b201ed0ced614856c3ce32fa3f031ed6bf  static-clang-linux-arm.tar.xz
-501b34ca9d21bfa08a40d99eb5bd06664f6209a244bb2d52f007ad6fec977623  static-clang-linux-arm64.tar.xz
-cc45b104c92201361446e20794c59011b4f9005f3601354b31f22ff4414e79f1  static-clang-linux-loong64.tar.xz
-88097702c270ad3646ad47f90ad9d77b48aa321e04b33a24120d7b7ccbfdc927  static-clang-linux-ppc64le.tar.xz
-775437eb73958e24328f36135f92cbe3db964771e5bd0354b0f1cffa5c784798  static-clang-linux-riscv64.tar.xz
-1004c314ce1e0a14c216df0d350c8e5da3978085f269c8ee6cee03354b78c0d9  static-clang-linux-s390x.tar.xz
+25cf74c95883594c5496a482276c5ff72c217343b1d1746b942bb357c69833c3  static-clang-linux-386.tar.xz
+98e4329235d8ffec368c2bf60fe760a3d68fab802852921ba92c31324efa5da9  static-clang-linux-amd64.tar.xz
+155d0840169c1e5075af57270b5b4c270d7e3ace1f899c2e8e420fa060f04139  static-clang-linux-arm.tar.xz
+c39dd96082249a831c05e9d860964d55a2987a89ba695db2451a91c5a1f222b8  static-clang-linux-arm64.tar.xz
+22a5eb37e8ec21b7214030fcb2c1b712d8af06fbf18a1fe4cea276e5305a4888  static-clang-linux-loong64.tar.xz
+84a1133736a5dcc4fb74e15bf5a549eb0661cd64ecc32c6d94ed955e31f8b437  static-clang-linux-ppc64le.tar.xz
+b986df4a7f65b1523ae8f06e41ceef99adb84eb5d2d29bbab7e218fd25c4159b  static-clang-linux-riscv64.tar.xz
+2b11dc059767e6457b0a48b0c7e43fd84214349ea661d289f4c2eb27a5ddbd2e  static-clang-linux-s390x.tar.xz
 EOF
 curl -fsSLO "${STATIC_CLANG_URL}"
 sha256sum -c "${STATIC_CLANG_FILENAME}.sha256"
